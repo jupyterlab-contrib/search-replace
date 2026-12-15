@@ -11,7 +11,7 @@ import os
 
 from functools import partial
 from pathlib import Path
-from subprocess import Popen, PIPE
+from subprocess import DEVNULL, PIPE, Popen
 from typing import ClassVar, Iterable, List, Optional, Tuple, Union
 
 import tornado
@@ -108,7 +108,7 @@ class SearchEngine:
 
         current_loop = tornado.ioloop.IOLoop.current()
         process = await current_loop.run_in_executor(
-            None, partial(Popen, cmd, stdout=PIPE, stderr=PIPE, cwd=cwd)
+            None, partial(Popen, cmd, stdin=DEVNULL, stdout=PIPE, stderr=PIPE, cwd=cwd)
         )
         try:
             output, error = await current_loop.run_in_executor(
